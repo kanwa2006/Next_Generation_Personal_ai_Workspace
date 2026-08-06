@@ -1,0 +1,111 @@
+/* The single source of colour, spacing, and type (docs/02 §10, CLAUDE.md §4.2).
+   A raw hex value in a component is a review finding — always reference these.
+
+   Praxis commits to a single signature look — near-black canvas with a violet
+   tint, in the spirit of Linear/Arc/Raycast — rather than following the
+   viewer's OS light/dark preference. `data-theme` overrides remain wired for
+   future use, but both resolve to the same premium palette today. */
+
+:root {
+  --px-color-canvas: #0a0810;
+  --px-color-surface: #131020;
+  --px-color-surface-raised: #181428;
+  --px-color-surface-glass: rgba(19, 16, 32, 0.66);
+  --px-color-hairline: rgba(167, 139, 250, 0.14);
+  --px-color-hairline-strong: rgba(167, 139, 250, 0.32);
+  --px-color-text-primary: #f5f3fb;
+  --px-color-text-secondary: #b6afcc;
+  --px-color-text-tertiary: #8983a3;
+
+  --px-color-accent: #7c3aed;
+  --px-color-accent-secondary: #8b5cf6;
+  --px-color-accent-highlight: #a78bfa;
+  --px-color-accent-glow: #c4b5fd;
+
+  --px-color-positive: #34c88f;
+  --px-color-caution: #e3a13a;
+  --px-color-destructive: #ea6f76;
+
+  --px-shadow-elevated: 0 1px 1px rgba(0, 0, 0, 0.2), 0 12px 32px -12px rgba(3, 2, 8, 0.65);
+  --px-shadow-glow: 0 0 0 1px rgba(124, 58, 237, 0.18), 0 8px 28px -6px rgba(124, 58, 237, 0.38);
+  --px-shadow-glow-strong: 0 0 0 1px rgba(139, 92, 246, 0.4), 0 0 40px -4px rgba(167, 139, 250, 0.5);
+
+  --px-font-brief: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --px-font-ui: -apple-system, "Inter", "Segoe UI", sans-serif;
+}
+
+:root[data-theme="dark"],
+:root[data-theme="light"] {
+  --px-color-canvas: #0a0810;
+  --px-color-surface: #131020;
+  --px-color-surface-raised: #181428;
+  --px-color-surface-glass: rgba(19, 16, 32, 0.66);
+  --px-color-hairline: rgba(167, 139, 250, 0.14);
+  --px-color-hairline-strong: rgba(167, 139, 250, 0.32);
+  --px-color-text-primary: #f5f3fb;
+  --px-color-text-secondary: #b6afcc;
+  --px-color-text-tertiary: #8983a3;
+  --px-color-accent: #7c3aed;
+  --px-color-accent-secondary: #8b5cf6;
+  --px-color-accent-highlight: #a78bfa;
+  --px-color-accent-glow: #c4b5fd;
+  --px-color-positive: #34c88f;
+  --px-color-caution: #e3a13a;
+  --px-color-destructive: #ea6f76;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 18% -8%, rgba(124, 58, 237, 0.22), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 100% 0%, rgba(139, 92, 246, 0.14), transparent 55%),
+    var(--px-color-canvas);
+  background-attachment: fixed;
+  color: var(--px-color-text-primary);
+  font-family: var(--px-font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--px-color-accent-highlight);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: rgba(124, 58, 237, 0.35);
+}
+
+/* Chromium paints autofilled fields with its own light background via UA
+   styles that `background-color` can't override — only this inset-shadow
+   trick can, and the transition delay stops it flashing light before dark
+   repaints. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--px-color-text-primary);
+  -webkit-box-shadow: 0 0 0px 1000px var(--px-color-surface) inset;
+  box-shadow: 0 0 0px 1000px var(--px-color-surface) inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
